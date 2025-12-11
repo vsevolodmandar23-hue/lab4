@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Ласкаво просимо, {{ username }}!</h1>
+
+<a href="{{ url_for('logout') }}">Вийти</a>
+
+<hr>
+
+<h2>Додати кукі</h2>
+<form method="post">
+    <input type="hidden" name="action" value="add_cookie">
+    <div>
+        <label>Ключ:</label>
+        <input type="text" name="cookie_key" required>
+    </div>
+    <div>
+        <label>Значення:</label>
+        <input type="text" name="cookie_value">
+    </div>
+    <div>
+        <label>Термін дії (секунди, можна пусто):</label>
+        <input type="number" name="cookie_max_age">
+    </div>
+    <button type="submit">Додати / Оновити кукі</button>
+</form>
+
+<hr>
+
+<h2>Видалити один кукі</h2>
+<form method="post">
+    <input type="hidden" name="action" value="delete_cookie">
+    <div>
+        <label>Ключ для видалення:</label>
+        <input type="text" name="delete_cookie_key" required>
+    </div>
+    <button type="submit">Видалити кукі</button>
+</form>
+
+<hr>
+
+<h2>Видалити всі кукі</h2>
+<form method="post">
+    <input type="hidden" name="action" value="delete_all_cookies">
+    <button type="submit">Видалити всі</button>
+</form>
+
+<hr>
+
+<h2>Список всіх кукі</h2>
+<table border="1" cellpadding="5">
+    <tr>
+        <th>Ключ</th>
+        <th>Значення</th>
+    </tr>
+    {% for key, value in cookies.items() %}
+        <tr>
+            <td>{{ key }}</td>
+            <td>{{ value }}</td>
+        </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

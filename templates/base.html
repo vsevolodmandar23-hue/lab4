@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Lab 4 Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{{ request.cookies.get('theme', 'light') }}">
+
+<nav class="navbar">
+    <a href="{{ url_for('index') }}">Головна</a>
+    <a href="{{ url_for('login') }}">Вхід</a>
+    <a href="{{ url_for('profile') }}">Профіль</a>
+    <!-- можеш додати посилання на резюме/інші сторінки -->
+</nav>
+
+<!-- Кнопки перемикання теми -->
+<div class="theme-switcher">
+    <a href="{{ url_for('set_theme', theme='light') }}">Світла тема</a>
+    <a href="{{ url_for('set_theme', theme='dark') }}">Темна тема</a>
+</div>
+
+<!-- Відображення flash-повідомлень -->
+<div class="flashes">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
